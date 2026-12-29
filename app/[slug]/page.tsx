@@ -134,7 +134,7 @@ export default function StaticPage({ params }: { params: { slug: string } }) {
       {page ? (
         <section className="py-20">
           <Container>
-            <div className="mx-auto max-w-3xl space-y-6 text-lg leading-9 text-muted [&_p]:text-left md:[&_p]:text-justify">
+            <div className="mx-auto max-w-3xl space-y-6 text-lg leading-9 text-muted [&_p]:text-left">
               {page.paragraphs.map((paragraph, i) => (
                 <p key={paragraph}>
                   <LanguageText sk={paragraph} en={page.paragraphsEn[i]} />
