@@ -3,7 +3,7 @@ export const site = {
   legalUrl: "https://mills.sk",
   address: "Dobrovičova 16, 811 09 Bratislava",
   description:
-    "Mediationfirst je obchodná značka, pod ktorou spolupracujúce mediátorky JUDr. Marcela Koprivňanská a Mgr. Simona Mills pôsobia a poskytujú mediačné služby.",
+    "Mediationfirst je obchodná značka, pod ktorou spolupracujúce mediátorky JUDr. Marcela Koprivňanská a Mgr. Simona Mills pôsobia a poskytujú mediačné a facilitačné služby.",
   contacts: [
     {
       name: "JUDr. Marcela Koprivňanská",

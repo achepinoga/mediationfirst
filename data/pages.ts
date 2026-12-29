@@ -100,13 +100,13 @@ export const staticPages = {
       "Náš tím tvoria mediátori, ktorí sú špecialisti a zároveň právnici. Vďaka spojeniu mediačnej a právnickej praxe Vám vieme pomôcť pri hľadaní dohody aj v situáciách, ktoré sú osobne alebo právne náročné.",
       "Naše profesionálne mediačné služby poskytujú vyškolení mediátori, ktorí sú pripravení viesť strany sporu k vecnému dialógu a praktickému riešeniu.",
       "Ovládame mediačný proces a zároveň rozumieme právnemu prostrediu, v ktorom spory vznikajú. Kladieme dôraz na nestrannosť, dôvernosť a dôstojnú komunikáciu.",
-      "Mediačné služby poskytujeme v slovenskom a anglickom jazyku."
+      "Mediačné a facilitačné služby poskytujeme jednotlivcom aj firmám v slovenskom a anglickom jazyku."
     ],
     paragraphsEn: [
       "Our team consists of mediators who are specialists and lawyers at the same time. By combining mediation and legal practice, we can help you find an agreement even in situations that are personally or legally challenging.",
       "Our professional mediation services are provided by trained mediators who are ready to guide the parties in dispute towards constructive dialogue and practical solutions.",
       "We command the mediation process and at the same time understand the legal environment in which disputes arise. We place emphasis on impartiality, confidentiality and dignified communication.",
-      "We provide mediation services in Slovak and English."
+      "We provide mediation and facilitation services to individuals and companies in Slovak and English."
     ]
   },
   "co-je-mediacia": {

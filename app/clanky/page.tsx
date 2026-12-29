@@ -7,6 +7,10 @@ import { client } from "@/sanity/lib/client";
 import { articlesListQuery } from "@/sanity/lib/queries";
 import type { ArticleListItem } from "@/components/ArticleCard";
 
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("Články o mediácii a riešení konfliktov", "Praktické články o mediácii, pracovných konfliktoch a mimosúdnom riešení sporov od Mediationfirst.", "/clanky");
+
 async function getArticles(): Promise<ArticleListItem[]> {
   const sanityArticles: ArticleListItem[] = await client.fetch(articlesListQuery, {}, { cache: "no-store" }).catch(() => []);
 

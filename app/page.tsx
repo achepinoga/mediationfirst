@@ -4,17 +4,27 @@ import { BenefitItem } from "@/components/BenefitItem";
 import { ContactCTA } from "@/components/ContactCTA";
 import { Hero } from "@/components/Hero";
 import { MunicipalityServiceBanner } from "@/components/MunicipalityServiceBanner";
-import { ServiceCard } from "@/components/ServiceCard";
+import { DisputeCards } from "@/components/DisputeCards";
+import { ServiceLinks } from "@/components/ServiceLanding";
+import { LanguageText } from "@/components/LanguageText";
 import { TeamCard } from "@/components/TeamCard";
 import type { TeamMember } from "@/components/TeamCard";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { articles } from "@/data/articles";
-import { benefits, disputeCategories } from "@/data/pages";
+import { benefits } from "@/data/pages";
+import { featuredServiceSlugs } from "@/data/services";
+import { homeTitle, homeDescription } from "@/lib/seo";
 import { team as staticTeam } from "@/data/team";
 import { client } from "@/sanity/lib/client";
 import { teamQuery } from "@/sanity/lib/queries";
+
+export const metadata = {
+  title: { absolute: homeTitle },
+  description: homeDescription,
+  alternates: { canonical: "/" }
+};
 
 async function getTeam(): Promise<TeamMember[]> {
   const sanityTeam: TeamMember[] = await client
@@ -29,6 +39,18 @@ export default async function Home() {
   return (
     <>
       <Hero />
+
+      <section className="border-b border-green-deep/10 bg-white/55 py-14 sm:py-20">
+        <Container>
+          <SectionHeading
+            title={<LanguageText sk="Služby pre jednotlivcov a firmy" en="Services for individuals and companies" />}
+            text={<LanguageText sk="Podpora pri riešení pracovných sporov, zlepšovaní komunikácie a hľadaní dohody." en="Support in resolving workplace disputes, improving communication and finding agreement." />}
+          />
+          <div className="mt-8">
+            <ServiceLinks slugs={featuredServiceSlugs} />
+          </div>
+        </Container>
+      </section>
 
       <section className="py-24">
         <Container>
@@ -64,9 +86,7 @@ export default async function Home() {
             text="Prehľad najčastejších typov sporov, pri ktorých môže byť mediácia efektívnym a dôverným riešením."
           />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {disputeCategories.map((category) => (
-              <ServiceCard key={category} title={category} />
-            ))}
+            <DisputeCards />
           </div>
         </Container>
       </section>

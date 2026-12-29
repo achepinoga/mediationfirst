@@ -12,6 +12,7 @@ import { client } from "@/sanity/lib/client";
 import { articleBySlugQuery, articleSlugsQuery } from "@/sanity/lib/queries";
 import type { PortableTextBlock } from "@portabletext/types";
 import type { ArticleListItem } from "@/components/ArticleCard";
+import { pageMetadata } from "@/lib/seo";
 
 type SanityArticleDetail = ArticleListItem & {
   body: PortableTextBlock[];
@@ -19,6 +20,15 @@ type SanityArticleDetail = ArticleListItem & {
   coverImageUrl?: string | null;
   coverImageAlt?: string | null;
 };
+
+export async function generateMetadata({ params }: { params: { slug: string } }) {
+  const sanityArticle: SanityArticleDetail | null = await client
+    .fetch(articleBySlugQuery, { slug: params.slug })
+    .catch(() => null);
+  const article = sanityArticle ?? staticArticles.find(a => a.slug === params.slug);
+  if (!article) return {};
+  return pageMetadata(article.title, article.excerpt || "Článok o mediácii a riešení sporov od Mediationfirst.", "/clanky/" + params.slug);
+}
 
 export async function generateStaticParams() {
   const sanitySlugs: { slug: string }[] = await client.fetch(articleSlugsQuery).catch(() => []);

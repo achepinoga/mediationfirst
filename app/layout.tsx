@@ -3,10 +3,12 @@ import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { LanguageRuntime } from "@/components/LanguageRuntime";
+import { homeDescription, homeTitle, siteOrigin } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Mediationfirst | Mediácia a mimosúdne riešenie sporov",
-  description: "Profesionálna mediácia v Bratislave. Akreditované mediátorky s právnickou praxou Vám pomôžu riešiť rodinné, pracovné a obchodné spory mimosúdnou cestou."
+  metadataBase: new URL(siteOrigin),
+  title: { default: homeTitle, template: "%s | Mediationfirst" },
+  description: homeDescription
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -3,14 +3,16 @@ import { notFound } from "next/navigation";
 import { BenefitItem } from "@/components/BenefitItem";
 import { ContactCTA } from "@/components/ContactCTA";
 import { LanguageText } from "@/components/LanguageText";
-import { LegalServicesBanner } from "@/components/LegalServicesBanner";
 import { MunicipalityServiceBanner } from "@/components/MunicipalityServiceBanner";
 import { PriceList } from "@/components/PriceList";
 import { ProcessTimeline } from "@/components/ProcessTimeline";
-import { ServiceCard } from "@/components/ServiceCard";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { benefits, disputeCategories, staticPages } from "@/data/pages";
+import { benefits, staticPages } from "@/data/pages";
+import { servicePages } from "@/data/services";
+import { ServiceLanding } from "@/components/ServiceLanding";
+import { DisputeCards } from "@/components/DisputeCards";
+import { pageMetadata } from "@/lib/seo";
 
 const routeTitles: Record<string, { title: string; titleEn: string; subtitle: string; subtitleEn: string }> = {
   "ako-prebieha-mediacia": {
@@ -44,15 +46,26 @@ const pageImages: Record<string, { src: string; alt: string; objectPosition?: st
 export function generateStaticParams() {
   return [
     ...Object.keys(staticPages).map((slug) => ({ slug })),
+    ...Object.keys(servicePages).map((slug) => ({ slug })),
     { slug: "ako-prebieha-mediacia" },
     { slug: "cennik" },
-    { slug: "vyhody-mediacie" },
-    { slug: "vratenie-sudnych-poplatkov" },
-    { slug: "pravne-ucinky-mediacie" }
+    { slug: "vyhody-mediacie" }
   ];
 }
 
+export function generateMetadata({ params }: { params: { slug: string } }) {
+  const service = servicePages[params.slug];
+  if (service) return pageMetadata(service.seoTitle, service.seoDescription, "/" + params.slug);
+  const page = staticPages[params.slug as keyof typeof staticPages];
+  const route = routeTitles[params.slug];
+  if (!page && !route) return {};
+  return pageMetadata(page?.title ?? route.title, page?.subtitle ?? route.subtitle, "/" + params.slug);
+}
+
 export default function StaticPage({ params }: { params: { slug: string } }) {
+  const service = servicePages[params.slug];
+  if (service) return <ServiceLanding service={service} />;
+
   const page = staticPages[params.slug as keyof typeof staticPages];
   const route = routeTitles[params.slug];
 
@@ -121,7 +134,7 @@ export default function StaticPage({ params }: { params: { slug: string } }) {
       {page ? (
         <section className="py-20">
           <Container>
-            <div className="mx-auto max-w-3xl space-y-6 text-lg leading-9 text-muted">
+            <div className="mx-auto max-w-3xl space-y-6 text-lg leading-9 text-muted [&_p]:text-left md:[&_p]:text-justify">
               {page.paragraphs.map((paragraph, i) => (
                 <p key={paragraph}>
                   <LanguageText sk={paragraph} en={page.paragraphsEn[i]} />
@@ -130,9 +143,7 @@ export default function StaticPage({ params }: { params: { slug: string } }) {
             </div>
             {params.slug === "spory-riesene-mediaciou" || params.slug === "mediacne-sluzby" ? (
               <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {disputeCategories.map((category) => (
-                  <ServiceCard key={category} title={category} />
-                ))}
+                <DisputeCards />
               </div>
             ) : null}
             {params.slug === "mediacne-sluzby" ? (
@@ -214,11 +225,13 @@ export default function StaticPage({ params }: { params: { slug: string } }) {
         </section>
       ) : null}
 
-      <section className="pb-20">
-        <Container>
-          {params.slug === "o-nas" ? <LegalServicesBanner /> : <MunicipalityServiceBanner />}
-        </Container>
-      </section>
+      {params.slug !== "o-nas" ? (
+        <section className="pb-20">
+          <Container>
+            <MunicipalityServiceBanner />
+          </Container>
+        </section>
+      ) : null}
       <ContactCTA />
     </>
   );

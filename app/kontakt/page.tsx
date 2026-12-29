@@ -5,6 +5,10 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/data/site";
 
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("Kontakt – mediácia a facilitácia Bratislava", "Kontaktujte Mediationfirst na konzultáciu k mediácii alebo facilitácii. Naše kontaktné údaje, formulár a adresa v Bratislave.", "/kontakt");
+
 export default function ContactPage() {
   return (
     <section className="py-16">

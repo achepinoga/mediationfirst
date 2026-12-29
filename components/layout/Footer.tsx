@@ -10,7 +10,7 @@ export function Footer() {
       <Container className="py-14">
         <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
           <div>
-            <div className="[&_span]:text-white">
+            <div className="[&_span]:text-white [&_img]:brightness-0 [&_img]:invert">
               <Logo />
             </div>
             <p className="mt-5 max-w-xl text-sm leading-7 text-white/72">{site.description}</p>

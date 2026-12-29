@@ -8,6 +8,10 @@ import { team as staticTeam } from "@/data/team";
 import { client } from "@/sanity/lib/client";
 import { teamQuery } from "@/sanity/lib/queries";
 
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("Náš tím – mediátorky v Bratislave", "Spoznajte akreditované mediátorky JUDr. Marcela Koprivňanská a Mgr. Simona Mills s právnickou a mediačnou praxou.", "/nas-tim");
+
 async function getTeam(): Promise<TeamMember[]> {
   const sanityTeam: TeamMember[] = await client
     .fetch(teamQuery, {}, { cache: "no-store" })

@@ -2,6 +2,14 @@ export const translations: Record<string, string> = {
   "O nás": "About us",
   "Náš tím": "Our team",
   "Mediácia": "Mediation",
+  "Facilitácia": "Facilitation",
+  "Služby pre firmy": "Services for companies",
+  "Pracovná mediácia": "Workplace mediation",
+  "Facilitácia pracovných tímov a rokovaní": "Facilitation of work teams and negotiations",
+  "Kolektívne pracovné spory a vyjednávanie": "Collective labour disputes and bargaining",
+  "Obchodná mediácia": "Commercial mediation",
+  "Rodinná mediácia": "Family mediation",
+  "Prevencia a riešenie konfliktov na pracovisku": "Workplace conflict prevention and resolution",
   "Čo je mediácia?": "What is mediation?",
   "Spory riešené mediáciou": "Disputes solved by mediation",
   "Ako prebieha mediácia": "Mediation process",
@@ -73,15 +81,11 @@ export const translations: Record<string, string> = {
     "Instead of large illustrative photos, articles rely on typography, dates and clear topics.",
   "Všetky články": "All articles",
   "Čítať viac": "Read more",
-  "Poskytujeme aj právne služby": "We also provide legal services",
-  "Okrem mediácie poskytujeme aj právne služby. Samostatná webová stránka právnych služieb bude dostupná na mills.sk a bude odkazovať späť na Mediationfirst.":
-    "In addition to mediation, we also provide legal services. A separate legal services website will be available at mills.sk and will link back to Mediationfirst.",
-  "Prejsť na právne služby": "Go to legal services",
   "Potrebujete vyriešiť spor pokojnou cestou?": "Do you need to resolve a dispute calmly?",
   "Napíšte nám alebo zavolajte. Najprv si stručne prejdeme Vašu situáciu a navrhneme ďalší postup.":
     "Write to us or call us. We will first briefly review your situation and suggest the next steps.",
-  "Mediationfirst je obchodná značka, pod ktorou spolupracujúce mediátorky JUDr. Marcela Koprivňanská a Mgr. Simona Mills pôsobia a poskytujú mediačné služby.":
-    "Mediationfirst is the business name under which cooperating mediators JUDr. Marcela Koprivňanská and Mgr. Simona Mills operate and provide mediation services.",
+  "Mediationfirst je obchodná značka, pod ktorou spolupracujúce mediátorky JUDr. Marcela Koprivňanská a Mgr. Simona Mills pôsobia a poskytujú mediačné a facilitačné služby.":
+    "Mediationfirst is the business name under which cooperating mediators JUDr. Marcela Koprivňanská and Mgr. Simona Mills operate and provide mediation and facilitation services.",
   "Menu": "Menu",
   "Mediationfirst": "Mediationfirst",
   "Modernizovaný prototyp": "Modernized prototype",
